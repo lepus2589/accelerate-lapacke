@@ -23,11 +23,11 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ]]
 
-set(CMAKE_MAXIMUM_SUPPORTED_VERSION 4.1)
+set(CMAKE_MAXIMUM_SUPPORTED_VERSION 4.5)
 
 cmake_minimum_required(VERSION 3.12...${CMAKE_MAXIMUM_SUPPORTED_VERSION})
 
-project(AccelerateLAPACKE VERSION 2.0.0 LANGUAGES C Fortran)
+project(AccelerateLAPACKE VERSION 2.1.0 LANGUAGES C Fortran)
 
 include(FetchContent)
 
@@ -40,13 +40,24 @@ endif ()
 FetchContent_Declare(
     AccelerateLAPACK
     GIT_REPOSITORY "https://github.com/lepus2589/accelerate-lapack.git"
-    GIT_TAG v2.0.0
+    GIT_TAG v2.1.0
     SYSTEM
-    FIND_PACKAGE_ARGS 2.0.0 CONFIG NAMES AccelerateLAPACK
+    FIND_PACKAGE_ARGS 2.1.0 CONFIG NAMES AccelerateLAPACK
 )
 
 set(AccelerateLAPACK_INCLUDE_PACKAGING FALSE)
 
+# Work around the fact that Reference LAPACK uses the same cache variable as the
+# FindBLAS module
+if (DEFINED CACHE{BLAS_FOUND})
+    set(BLAS_FOUND_BACKUP ${BLAS_FOUND})
+    unset(BLAS_FOUND CACHE)
+endif ()
+
 FetchContent_MakeAvailable(AccelerateLAPACK)
+
+if (DEFINED BLAS_FOUND_BACKUP)
+    set(BLAS_FOUND ${BLAS_FOUND_BACKUP} CACHE INTERNAL "")
+endif ()
 
 add_subdirectory(src)
