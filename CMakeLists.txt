@@ -40,13 +40,24 @@ endif ()
 FetchContent_Declare(
     AccelerateLAPACK
     GIT_REPOSITORY "https://github.com/lepus2589/accelerate-lapack.git"
-    GIT_TAG v2.0.0
+    GIT_TAG v2.1.0
     SYSTEM
-    FIND_PACKAGE_ARGS 2.0.0 CONFIG NAMES AccelerateLAPACK
+    FIND_PACKAGE_ARGS 2.1.0 CONFIG NAMES AccelerateLAPACK
 )
 
 set(AccelerateLAPACK_INCLUDE_PACKAGING FALSE)
 
+# Work around the fact that Reference LAPACK uses the same cache variable as the
+# FindBLAS module
+if (DEFINED CACHE{BLAS_FOUND})
+    set(BLAS_FOUND_BACKUP ${BLAS_FOUND})
+    unset(BLAS_FOUND CACHE)
+endif ()
+
 FetchContent_MakeAvailable(AccelerateLAPACK)
+
+if (DEFINED BLAS_FOUND_BACKUP)
+    set(BLAS_FOUND ${BLAS_FOUND_BACKUP} CACHE INTERNAL "")
+endif ()
 
 add_subdirectory(src)

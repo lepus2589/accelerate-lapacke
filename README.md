@@ -107,9 +107,9 @@ Analyzing the resulting `.dylib` with `otool`, you can see:
 ```shell
 $ otool -L <install prefix>/lib/liblapacke.dylib
 <install prefix>/lib/liblapacke.dylib:
-    @rpath/liblapacke.3.dylib (compatibility version 3.0.0, current version 3.12.0)
+    @rpath/liblapacke.3.dylib (compatibility version 3.0.0, current version 3.12.1)
     /System/Library/Frameworks/Accelerate.framework/Versions/A/Accelerate (compatibility version 1.0.0, current version 4.0.0)
-    /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1351.0.0)
+    /usr/lib/libSystem.B.dylib (compatibility version 1.0.0, current version 1359.40.3)
 ```
 
 Only the Accelerate framework and the System library are linked into the
